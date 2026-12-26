@@ -45,28 +45,11 @@ function catalog(){
 }
 $('#albumsGrid').innerHTML=albums.map((a,i)=>action('album',i,'<div>'+photo({pic:a.cover})+'<span class="round">'+icon('arr','diag')+'</span></div><strong>'+a.title+'</strong><small>'+(i<2?a.sub:a.photos.length+' фото в подборке')+'</small>','album')).join('');
 $('#sort').onchange=catalog;$('#search').oninput=catalog;
-const slides=[
- ['vk-6-3','vk-6-7'],['vk-2-2','vk-2-1'],['vk-5-2','vk-5-1'],
- ['vk-3-7','vk-3-2'],['vk-4-8','vk-4-3'],['vk-1-2','vk-1-1']
-];
-let slide=0;
-function hero(step=0){
- slide=(slide+step+slides.length)%slides.length;
- const pair=slides[slide].map(k=>items.get(k));
- const p=pair[0],album=albums[p.n];
- $('#art').innerHTML=pair.map((flower,i)=>action('album',p.n,photo(flower,'',false),i?'inset':'arch','Открыть альбом · '+flower.type)).join('');
- const caption=$('#caption');
- caption.dataset.do='album';caption.dataset.id=p.n;
- caption.innerHTML='<span>0'+(slide+1)+' / 06</span><strong>'+album.title+(p.n===0?' · I':p.n===1?' · II':'')+'</strong>'+icon('arr','diag');
+function changeAlbum(step){
+ if(!panel.open||current?.page!=='album')return;
+ const id=(+current.id+step+albums.length)%albums.length;
+ go('album',String(id),'back');
 }
-let touch;
-$('#art').addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
-$('#art').addEventListener('touchend',e=>{
- if(!touch)return;
- const t=e.changedTouches[0],x=t.clientX-touch.clientX;
- if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-touch.clientY)*1.5)hero(x<0?1:-1);
- touch=null;
-},{passive:true});
 const shades=[
  ['Розовый','#eb91a6',/розов|персик/],
  ['Белый','#fffefa',/^белые|кремов|махровые белые/],
@@ -110,7 +93,8 @@ function go(page,id,mode='push'){
  current={page,id};
  if(page==='album'){
   const a=albums[id];
-  render(a.name,'<div class="between"><p class="muted">Цена и сорт по запросу</p>'+messageLink(a.link,'Альбом ВК')+'</div><div class="grid">'+a.photos.map(p=>card(p,true)).join('')+'</div><div class="info">Номера фото указаны для этой подборки. Добавьте нужные фото в корзину и сохраните подборку для питомника.</div>'+cartBtn(),true);
+  const switcher='<div class="albumNav">'+action('prev','',icon('arr','back'),'round','Предыдущий альбом')+'<span>0'+(+id+1)+' / 06</span>'+action('next','',icon('arr'),'round','Следующий альбом')+'</div>';
+  render(a.name,'<div class="between">'+switcher+messageLink(a.link,'Альбом ВК')+'</div><div class="grid">'+a.photos.map(p=>card(p,true)).join('')+'</div><div class="info">Номера фото указаны для этой подборки. Добавьте нужные фото в корзину и сохраните подборку для питомника.</div>'+cartBtn(),true);
  }
  if(page==='favorites')render('Избранное',faves.size?'<div class="grid">'+[...faves].map(id=>card(items.get(id))).join('')+'</div>'+cartBtn():empty('Нажмите на сердечко у растения, чтобы сохранить его здесь.'),true);
  if(page==='detail'){
@@ -192,7 +176,7 @@ document.addEventListener('click',async e=>{
  if(['cart','detail','album','favorites','request'].includes(task))return go(task,id);
  if(task==='shade'){shade=Number(id);turn=0;palette();$('#swatches [aria-pressed=true]').focus({preventScroll:true});return}
  if(task==='more'){turn++;palette();return}
- if(task==='prev'||task==='next')return hero(task==='prev'?-1:1);
+ if(task==='prev'||task==='next')return changeAlbum(task==='prev'?-1:1);
  if(task==='close')return panel.close();
  if(task==='return')return back();
  if(task==='browse'){panel.close();$('#catalog').scrollIntoView();return}
@@ -217,6 +201,18 @@ document.addEventListener('click',async e=>{
  if(task==='download')await download(btn);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+let touch;
+content.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
+content.addEventListener('touchend',e=>{
+ if(!touch)return;
+ const t=e.changedTouches[0],x=t.clientX-touch.clientX;
+ if(Math.abs(x)>60&&Math.abs(x)>Math.abs(t.clientY-touch.clientY)*1.5)changeAlbum(x<0?1:-1);
+ touch=null;
+},{passive:true});
+panel.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')changeAlbum(1);
+ if(e.key==='ArrowLeft')changeAlbum(-1);
+});
 function motion(){
  const cv=$('#air'),c=cv.getContext('2d'),hero=$('.hero'),art=$('#art');
  if(!c)return;
@@ -225,11 +221,17 @@ function motion(){
  const w=hero.clientWidth,h=hero.clientHeight;
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  c.clearRect(0,0,w,h);
- for(let i=0;i<34;i++){
- const x=(i*.618%1)*w+dx*(i%7),y=(i*.34+i*i*.05293)%1*h+dy*(i%6);
- c.beginPath();c.arc(x,y,.6+(i%4)/3,0,2*Math.PI);c.fillStyle='rgba(255,242,219,.15)';c.fill();
+ const focus=w<=730?w*.5:w*.745;
+ const level=h-(w<=730?Math.min(w*.44,203):h*.44);
+ const radius=Math.min(w*(w<=730?.55:.245),367);
+ for(let i=0;i<137;i++){
+  const angle=i*2.399963,dr=radius*(.68+((i*71)%149)/175),z=1+(i%7);
+  const x=focus+dr*Math.cos(angle)*1.27+dx*z*1.3,y=level+dr*Math.sin(angle)*.84+dy*z;
+  const sz=.35+(i%13)**2/113;
+  if(y<90||x<30)continue;
+  c.beginPath();c.arc(x,y,sz,0,Math.PI*2);c.fillStyle='rgba(255,215,146,'+(.13+(i%6)/10)+')';c.fill();
  }
- art.style.setProperty('--x',dx*4+'px');art.style.setProperty('--y',dy*4+'px');
+ art.style.setProperty('--x',dx*8+'px');art.style.setProperty('--y',dy*6+'px');
  }
  paint();window.addEventListener('resize',paint);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
@@ -243,6 +245,6 @@ function motion(){
  });
  }
 }
-hero();catalog();palette();updateCounts();summary();motion();
+catalog();palette();updateCounts();summary();motion();
 function scrollBar(){document.querySelector('header').classList.toggle('compact',window.scrollY>45)}
 scrollBar();window.addEventListener('scroll',scrollBar,{passive:true});
