@@ -44,7 +44,7 @@ let slide=0;
 function hero(step=0){
  slide=(slide+step+slides.length)%slides.length;
  const p=items.get(slides[slide]);
- $('#art').innerHTML=photo(p,'',false);
+ $('#art').innerHTML=[-1,1,0].map(offset=>{const flower=items.get(slides[(slide+offset+slides.length)%slides.length]);return action('album',flower.n,photo(flower,'',false)+'<span>'+albums[flower.n].title+'</span>','print',flower.type)}).join('');
  const caption=$('#caption');caption.dataset.do='album';caption.dataset.id=p.n;
  $('#slideNum').textContent='0'+(slide+1);
  $('#progress').style.width=((slide+1)*100/slides.length)+'%';
@@ -229,4 +229,5 @@ function motion(){
 hero();catalog();palette();updateCounts();summary();motion();
 function scrollBar(){document.querySelector('header').classList.toggle('compact',window.scrollY>45)}
 scrollBar();window.addEventListener('scroll',scrollBar,{passive:true});
+
 
