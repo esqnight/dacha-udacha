@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102f28">
 <meta name="robots" content="noindex,nofollow">
-<title>Дача Удача — питомник растений в Мелеузе · Весна 2027</title>
-<link rel="stylesheet" href="style.css?v=5">
+<title>Дача Удача — питомник растений · Весна 2027</title>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="start">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,9 +38,9 @@
 <canvas id="air" aria-hidden="true"></canvas>
 <div class="wrap scene">
 <div class="intro">
-<div class="eyebrow"><span class="bud"></span>Весна 2027 <i></i> Мелеуз</div>
+<div class="eyebrow"><span class="bud"></span>Коллекция <i></i> Весна 2027</div>
 <h1>Цветы для<br><em>вашего сада</em></h1>
-<p>Соберите весенний предзаказ по фотографиям. Заберите растения в&nbsp;Мелеузе или уточните возможность отправки.</p>
+<p>Выбирайте цветы по оттенку и собирайте весенний предзаказ по&nbsp;фотографиям.</p>
 <div class="buttons"><a class="pill primary" href="#catalog">Смотреть каталог <svg><use href="#arr"/></svg></a><a class="byColor" href="#palette"><span aria-hidden="true"></span>По цвету</a></div>
 </div>
 <div class="stage">
@@ -62,15 +62,16 @@
 </div></div>
 </section>
 <section id="albums" class="wrap section">
-<div class="sectionTitle"><h2>Цветочные <em>альбомы</em></h2><p>Добавьте в заказ понравившееся фото.<br>Светлана уточнит сорт и цену.</p></div>
+<div class="sectionTitle"><h2>Цветочные <em>альбомы</em></h2><p>Выбирайте растения по фотографиям.<br>Светлана подтвердит наличие и стоимость.</p></div>
 <div id="albumsGrid"></div>
 </section>
 <section id="catalog" class="section">
 <div class="wrap">
-<div class="sectionTitle"><h2>Каталог <em>растений</em></h2><label class="search"><svg><use href="#glass"/></svg><input id="search" type="search" placeholder="Растение, сорт или цвет" aria-label="Поиск по каталогу"></label></div>
-<div class="tools"><div id="filters"></div><select id="category" aria-label="Раздел каталога"></select><label class="sorting"><select id="sort" aria-label="Сортировка"><option value="0">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option><option value="2">По названию</option></select></label></div>
+<div class="sectionTitle"><h2>Каталог <em>растений</em></h2><label class="search"><svg><use href="#glass"/></svg><input id="search" type="search" placeholder="Растение, вид или оттенок" aria-label="Поиск по каталогу"></label></div>
+<div class="tools"><div id="filters"></div><select id="category" aria-label="Раздел каталога"></select><label class="sorting"><select id="sort" aria-label="Сортировка"><option value="0">По умолчанию</option><option value="2">По названию</option><option value="3">По оттенку</option></select></label></div>
+<p id="terms">Каталог обновляется. Добавьте понравившиеся цветы в корзину, чтобы уточнить наличие и стоимость у Светланы.</p>
 <div id="products" class="grid"></div>
-<p id="terms">Цены из <a href="https://vk.ru/market-145581647" target="_blank" rel="noopener">витрины «Дача Удача»</a>. Наличие и итоговую сумму питомник подтвердит при оформлении.</p>
+<div class="moreRow"><button class="pill outline" id="showMore" data-do="expand" hidden></button></div>
 </div>
 </section>
 <section id="palette" class="section">
@@ -89,28 +90,29 @@
 <div class="orderGuide">
 <div><h2>Соберите <em>предзаказ</em></h2>
 <ol>
-<li><strong>Отметьте растения</strong><p>Добавьте в корзину нужное количество растений из каталога или фотографии из альбомов.</p></li>
-<li><strong>Выберите способ получения</strong><p>В корзине укажите самовывоз, почту или СДЭК. Там же можно проверить сумму по известным ценам.</p></li>
+<li><strong>Отметьте растения</strong><p>Выберите цветы в каталоге или альбомах. Укажите в корзине, сколько растений вам нужно.</p></li>
+<li><strong>Выберите способ получения</strong><p>В корзине выберите самовывоз, Почту России, Ozon или курьера по городам Башкортостана.</p></li>
 <li><strong>Отправьте список Светлане</strong><p>Скопируйте текст заявки, скачайте подборку с фотографиями и отправьте их в сообщениях ВКонтакте.</p></li>
 </ol></div>
 <div class="paper"><div class="between"><h3>Мой выбор</h3><svg><use href="#logo"/></svg></div><div id="summary"></div></div>
 </div>
 <h2>Как получить <em>заказ</em></h2>
 <div class="steps">
-<article><svg><use href="#pin"/></svg><div><h3>В питомнике</h3><p>Мелеуз, ул. Комарова, 23. Выберите самовывоз в корзине и согласуйте наличие и дату со&nbsp;Светланой.</p></div></article>
-<article><svg><use href="#package"/></svg><div><h3>Почтой или СДЭК</h3><p>Отправляем часть ассортимента, в основном цветы. Возможность отправки кустарников уточняйте. </p></div></article>
+<article><svg><use href="#pin"/></svg><div><h3>Самовывоз</h3><p>453853, Республика Башкортостан, г. Мелеуз, ул. Комарова, 23.</p><p>Дату получения согласуйте со Светланой.</p></div></article>
+<article><svg><use href="#package"/></svg><div><h3>Почта России и Ozon</h3><p>Отправляем часть ассортимента. Светлана подскажет, какие растения можно отправить в ваш город.</p></div></article>
+<article><svg viewBox="0 0 24 24"><path d="M5 18H2V5h12v13H9m5-10h4l4 5v5h-2m-4 0h-2m1-5h7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><h3>Курьер</h3><p>Доставка по городам Республики Башкортостан. Укажите город в заявке, чтобы согласовать дату и стоимость.</p></div></article>
 </div>
-<details><summary>Почему у некоторых цветов нет цены?</summary><p>В альбомах можно выбрать конкретный цветок по фотографии. Такие позиции попадут в заявку с пометкой «уточнить цену». В предварительную сумму включены только товары с ценой из каталога.</p></details>
+<details><summary>Как узнать стоимость растений?</summary><p>Мы обновляем каталог на весну 2027 года. Отправьте выбранные фотографии и количество растений Светлане. Она уточнит наличие и рассчитает стоимость заказа.</p></details>
 <details><summary>Можно выбрать по фото без названия сорта?</summary><p>Да. Откройте альбом и добавьте понравившиеся цветы. В заявке будут название альбома и номер снимка в этой подборке. Точный сорт и стоимость уточнит Светлана.</p></details>
-<details><summary>Входит ли доставка в стоимость?</summary><p>В корзине указана стоимость растений. Возможность и стоимость отправки зависят от состава заказа и места получения. Напишите Светлане, в какой город нужна доставка.</p></details>
+<details><summary>Входит ли доставка в стоимость?</summary><p>Стоимость доставки рассчитывается отдельно. Она зависит от состава заказа и города получения.</p></details>
 <details><summary>Как сохранить понравившиеся растения?</summary><p>Нажмите на сердечко в карточке. Избранное и корзина сохраняются в этом браузере, если разрешено локальное хранение данных.</p></details>
 </section>
 </main>
 <footer id="contacts"><div class="wrap">
-<div><div class="eyebrow">Связаться с питомником</div><h2>Дача Удача</h2>г. Мелеуз, ул. Комарова, 23</div>
+<div><div class="eyebrow">Связаться с питомником</div><h2>Дача Удача</h2>453853, Республика Башкортостан, г. Мелеуз, ул. Комарова, 23</div>
 <div><a class="call" href="tel:+79373378835">+7 937 337-88-35</a><a class="pill" href="https://vk.ru/club145581647" target="_blank" rel="noopener">Мы ВКонтакте <svg class="diag"><use href="#arr"/></svg></a></div>
 </div></footer>
 <dialog id="panel" aria-labelledby="dialogtitle"><div class="dtop"><button data-do="return" class="round" id="return" aria-label="Назад"><svg class="back"><use href="#arr"/></svg></button><h3 id="dialogtitle"></h3><button class="round" data-do="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="data.js"></script><script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script><script src="app.js?v=6"></script>
 </body></html>

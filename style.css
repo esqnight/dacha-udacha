@@ -302,3 +302,23 @@ header,header.compact{background:#0b2923}
 @media(max-width:730px){.flight{left:10%;top:8%;width:14%}.scene{gap:25px;padding-bottom:14px}}
 @media(min-width:731px) and (max-width:950px){.flight{left:4%}}
 .album{align-self:start} .brand span{font-synthesis:none}
+#terms{margin:0 0 24px;font-size:14px;max-width:760px}
+.moreRow{display:flex;justify-content:center}
+#showMore{margin-top:32px}
+.card .buy{border:0;padding:0}
+.card .buy .amount{width:100%;justify-content:space-between}
+.card .buy .amount button{width:44px;height:42px}
+.addPlant{width:100%;height:42px;background:#e6eee6;color:#153b2f;border-radius:22px;font-size:14px;font-weight:650;gap:7px}
+.addPlant svg{width:17px}
+.kind{font-size:14px;margin-top:3px;color:var(--ink)}
+.detail .muted,.focus .between strong,.kind{text-transform:none}
+.detail .muted::first-letter,.focus .between strong::first-letter{text-transform:uppercase}
+.city{display:grid;gap:7px;font-size:14px;margin:17px 0}
+.city input{border:1px solid var(--line);border-radius:11px;background:white;padding:11px 15px;min-width:0;width:100%;font-size:16px}
+.steps article{padding:26px;gap:16px}
+.steps p+p{margin-top:6px}
+.steps article:nth-child(3){background:#f1efe6}
+.steps h3{font-size:clamp(21px,1.8vw,27px)}
+@media(min-width:731px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1120px){.steps article{display:block}.steps svg{margin-bottom:13px}}
+@media(max-width:730px){.kind{font-size:12px}.card .detail .muted{margin:5px 0 0}#terms{font-size:13px;margin:0 0 17px}.steps article{padding:21px}.addPlant{font-size:13px}}
