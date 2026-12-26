@@ -22,7 +22,7 @@ function buy(p){return '<div class="buy">'+price(p)+(cart[p.id]?qty(p):action('p
 function card(p,mini=false){
  const isPhoto=p.n!==undefined;
  const cap=mini?p.color:isPhoto?p.type+' · '+p.color:p.type;
- return '<article class="card" data-card="'+p.id+'">'+fav(p)+action('detail',p.id,'<span class="media '+(isPhoto?'photo':'')+'">'+photo(p)+'</span><span class="muted">'+cap+'</span><strong>'+p.name+'</strong>','detail',label(p))+buy(p)+'</article>';
+ return '<article class="card" data-card="'+p.id+'">'+fav(p)+action('detail',p.id,'<span class="media '+(isPhoto?'photo':'')+'">'+photo(p)+'</span><strong>'+p.name+'</strong><span class="muted">'+cap+'</span>','detail',label(p))+buy(p)+'</article>';
 }
 function updateCounts(){
  $('#count').textContent=count();$('.bag').setAttribute('aria-label','Корзина · '+count());
@@ -30,26 +30,43 @@ function updateCounts(){
 }
 const groups=['Все растения','Пионы','Лилии','Хризантемы','Кустарники','Другие цветы','Из альбомов'];
 let group=0;
+$('#category').innerHTML=groups.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join('');
+$('#category').onchange=()=>{group=Number($('#category').value);$('#search').value='';catalog()};
 function catalog(){
+ $('#category').value=String(group);
  const q=$('#search').value.trim().toLowerCase().replaceAll('ё','е');
  const list=(group===groups.length-1?photos:group===0&&q?[...plants,...photos]:plants.filter(p=>!group||p.group===groups[group]))
  .filter(p=>q.split(/\s+/).every(word=>(label(p)+' '+(p.desc||'')+' '+(p.group||'')).toLowerCase().replaceAll('ё','е').includes(word)));
+ const sort=Number($('#sort').value);
+ if(sort===2)list.sort((a,b)=>a.name.localeCompare(b.name,'ru',{numeric:true}));
+ else if(sort)list.sort((a,b)=>a.price&&b.price?sort*(a.price-b.price):Number(!a.price)-Number(!b.price));
  $('#filters').innerHTML=groups.map((g,i)=>'<button class="chip" data-do="group" data-id="'+i+'" aria-pressed="'+(group===i)+'">'+g+'</button>').join('');
  $('#products').innerHTML=list.map(p=>card(p)).join('')||'<div class="empty">По этому запросу растений нет.'+action('reset','','Сбросить поиск','pill')+'</div>';
 }
 $('#albumsGrid').innerHTML=albums.map((a,i)=>action('album',i,'<div>'+photo({pic:a.cover})+'<span class="round">'+icon('arr','diag')+'</span></div><strong>'+a.title+'</strong><small>'+(i<2?a.sub:a.photos.length+' фото в подборке')+'</small>','album')).join('');
-$('#search').oninput=catalog;
-const slides=['vk-6-3','vk-2-2','vk-5-2','vk-3-2','vk-4-3'];
+$('#sort').onchange=catalog;$('#search').oninput=catalog;
+const slides=[
+ ['vk-6-3','vk-6-7'],['vk-2-2','vk-2-1'],['vk-5-2','vk-5-1'],
+ ['vk-3-7','vk-3-2'],['vk-4-8','vk-4-3'],['vk-1-2','vk-1-1']
+];
 let slide=0;
 function hero(step=0){
  slide=(slide+step+slides.length)%slides.length;
- const p=items.get(slides[slide]);
- $('#art').innerHTML=[-1,1,0].map(offset=>{const flower=items.get(slides[(slide+offset+slides.length)%slides.length]);return action('album',flower.n,photo(flower,'',false)+'<span>'+albums[flower.n].title+'</span>','print',flower.type)}).join('');
- const caption=$('#caption');caption.dataset.do='album';caption.dataset.id=p.n;
- $('#slideNum').textContent='0'+(slide+1);
- $('#progress').style.width=((slide+1)*100/slides.length)+'%';
- caption.innerHTML='<span>Альбом</span><strong>'+albums[p.n].title+'</strong>'+icon('arr','diag');
+ const pair=slides[slide].map(k=>items.get(k));
+ const p=pair[0],album=albums[p.n];
+ $('#art').innerHTML=pair.map((flower,i)=>action('album',p.n,photo(flower,'',false),i?'inset':'arch','Открыть альбом · '+flower.type)).join('');
+ const caption=$('#caption');
+ caption.dataset.do='album';caption.dataset.id=p.n;
+ caption.innerHTML='<span>0'+(slide+1)+' / 06</span><strong>'+album.title+(p.n===0?' · I':p.n===1?' · II':'')+'</strong>'+icon('arr','diag');
 }
+let touch;
+$('#art').addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
+$('#art').addEventListener('touchend',e=>{
+ if(!touch)return;
+ const t=e.changedTouches[0],x=t.clientX-touch.clientX;
+ if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-touch.clientY)*1.5)hero(x<0?1:-1);
+ touch=null;
+},{passive:true});
 const shades=[
  ['Розовый','#eb91a6',/розов|персик/],
  ['Белый','#fffefa',/^белые|кремов|махровые белые/],
@@ -208,11 +225,11 @@ function motion(){
  const w=hero.clientWidth,h=hero.clientHeight;
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  c.clearRect(0,0,w,h);
- for(let i=0;i<56;i++){
+ for(let i=0;i<34;i++){
  const x=(i*.618%1)*w+dx*(i%7),y=(i*.34+i*i*.05293)%1*h+dy*(i%6);
- c.beginPath();c.arc(x,y,.6+(i%4)/3,0,2*Math.PI);c.fillStyle='rgba(255,226,212,.19)';c.fill();
+ c.beginPath();c.arc(x,y,.6+(i%4)/3,0,2*Math.PI);c.fillStyle='rgba(255,242,219,.15)';c.fill();
  }
- art.style.setProperty('--x',dx*8+'px');art.style.setProperty('--y',dy*4+'px');
+ art.style.setProperty('--x',dx*4+'px');art.style.setProperty('--y',dy*4+'px');
  }
  paint();window.addEventListener('resize',paint);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
@@ -229,5 +246,3 @@ function motion(){
 hero();catalog();palette();updateCounts();summary();motion();
 function scrollBar(){document.querySelector('header').classList.toggle('compact',window.scrollY>45)}
 scrollBar();window.addEventListener('scroll',scrollBar,{passive:true});
-
-
