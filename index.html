@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211418">
+<meta name="robots" content="noindex,nofollow">
+<title>Дача Удача — питомник растений в Мелеузе · Весна 2027</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="start">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="2.3" fill="none"><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(45 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(90 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(135 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(225 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(270 32 32)"/><ellipse cx="32" cy="17" rx="8.5" ry="14.2" transform="rotate(315 32 32)"/></g></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-2 6.4 6 .2 11 5.2l1 1 1-1C18 .2 26 6.4 20.5 12.4Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="sprig" viewBox="0 0 32 24"><path d="M2 22Q8 11 29 3M7 16Q8 6 16 3Q16 9 7 16ZM14 11Q23 8 29 13Q21 17 14 11Z"/></symbol>
+<symbol id="package" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5v10l-10 5L2 17ZM2 7l10 5 10-5m-10 5v10M7 5l10 5v4"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#start"><svg><use href="#logo"/></svg><span>Дача Удача<small>Питомник растений</small></span></a>
+<nav id="nav"><a href="#catalog">Каталог</a><a href="#albums">Альбомы</a><a href="#palette">По цвету</a><a href="#receive">Как получить</a><a href="#contacts">Контакты</a></nav>
+<div class="actions"><a class="phone" href="tel:+79373378835">+7 937 337-88-35</a>
+<button data-do="favorites" aria-label="Избранное" class="favTop"><svg><use href="#heart"/></svg><b hidden id="fcount"></b></button>
+<button data-do="cart" class="pill bag" aria-label="Корзина"><svg><use href="#bag"/></svg><span>Корзина</span><b id="count">0</b></button>
+<button class="mob" aria-controls="nav" aria-expanded="false" aria-label="Меню" data-do="menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></div></header>
+<main>
+<section class="hero" aria-label="Весенняя коллекция">
+<div id="art" aria-hidden="true"></div>
+<canvas id="air" aria-hidden="true"></canvas>
+<div class="wrap scene">
+<div class="intro">
+<div class="eyebrow"><span class="bud"></span>Мелеуз <i></i> Весна 2027</div>
+<h1>Цветы для<br><em>вашего сада</em></h1>
+<p>Выбирайте растения по фото и собирайте предзаказ на&nbsp;весну в&nbsp;питомнике «Дача Удача».</p>
+<div class="buttons"><a class="pill primary" href="#catalog">В каталог <svg><use href="#arr"/></svg></a><a class="line" href="#palette">Подобрать по цвету</a></div>
+</div>
+<div class="sliders">
+<button class="round" data-do="prev" aria-label="Предыдущее фото"><svg class="back"><use href="#arr"/></svg></button>
+<button class="round" data-do="next" aria-label="Следующее фото"><svg><use href="#arr"/></svg></button>
+<div class="counter"><span id="slideNum">01</span><span class="track"><i id="progress"></i></span>05</div>
+<button id="caption" aria-live="polite"></button>
+</div></div>
+</section>
+<section id="albums" class="wrap section">
+<div class="sectionTitle"><h2>Цветочные <em>альбомы</em></h2><p>Выберите цветок по фотографии.<br> Сорт и цену уточнит Светлана.</p></div>
+<div id="albumsGrid"></div>
+</section>
+<section id="catalog" class="section">
+<div class="wrap">
+<div class="sectionTitle"><h2>Каталог <em>растений</em></h2><label class="search"><svg><use href="#glass"/></svg><input id="search" type="search" placeholder="Растение, сорт или цвет" aria-label="Поиск по каталогу"></label></div>
+<div id="filters"></div>
+<div id="products" class="grid"></div>
+<p id="terms">Цены из <a href="https://vk.ru/market-145581647" target="_blank" rel="noopener">витрины «Дача Удача»</a>. Наличие и итоговую сумму питомник подтвердит при оформлении.</p>
+</div>
+</section>
+<section id="palette" class="section">
+<div class="wrap paletteBox">
+<div class="paletteText">
+<div class="eyebrow">Палитра сада</div>
+<h2>Подберите цветы<br><em>по оттенку</em></h2>
+<p>Выберите цвет и посмотрите, как сочетаются растения из разных альбомов. Нажмите на фото, чтобы добавить его в заказ.</p>
+<div id="swatches" role="group" aria-label="Выберите оттенок"></div>
+<div id="shadeTitle" aria-live="polite"></div>
+<button data-do="more" class="pill outline">Ещё сочетание <svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg></button>
+</div>
+<div id="mosaic"></div>
+</div></section>
+<section id="receive" class="wrap section">
+<div class="orderGuide">
+<div><h2>Соберите <em>предзаказ</em></h2>
+<ol>
+<li><strong>Отметьте растения</strong><p>Добавьте в корзину нужное количество растений из каталога или фотографии из альбомов.</p></li>
+<li><strong>Выберите способ получения</strong><p>В корзине укажите самовывоз, почту или СДЭК. Там же можно проверить сумму по известным ценам.</p></li>
+<li><strong>Отправьте список Светлане</strong><p>Скопируйте текст заявки, скачайте подборку с фотографиями и отправьте их в сообщениях ВКонтакте.</p></li>
+</ol></div>
+<div class="paper"><div class="between"><h3>Мой выбор</h3><svg><use href="#logo"/></svg></div><div id="summary"></div></div>
+</div>
+<h2>Как получить <em>заказ</em></h2>
+<div class="steps">
+<article><svg><use href="#pin"/></svg><div><h3>В питомнике</h3><p>Мелеуз, ул. Комарова, 23. Выберите самовывоз в корзине и согласуйте наличие и дату со&nbsp;Светланой.</p></div></article>
+<article><svg><use href="#package"/></svg><div><h3>Почтой или СДЭК</h3><p>Отправляем часть ассортимента, в основном цветы. Возможность отправки кустарников уточняйте. </p></div></article>
+</div>
+<details><summary>Почему у некоторых цветов нет цены?</summary><p>В альбомах можно выбрать конкретный цветок по фотографии. Такие позиции попадут в заявку с пометкой «уточнить цену». В предварительную сумму включены только товары с ценой из каталога.</p></details>
+<details><summary>Можно выбрать по фото без названия сорта?</summary><p>Да. Откройте альбом и добавьте понравившиеся цветы. В заявке будут название альбома и номер снимка в этой подборке. Точный сорт и стоимость уточнит Светлана.</p></details>
+<details><summary>Входит ли доставка в стоимость?</summary><p>В корзине указана стоимость растений. Возможность и стоимость отправки зависят от состава заказа и места получения. Напишите Светлане, в какой город нужна доставка.</p></details>
+<details><summary>Как сохранить понравившиеся растения?</summary><p>Нажмите на сердечко в карточке. Избранное и корзина сохраняются в этом браузере, если разрешено локальное хранение данных.</p></details>
+</section>
+</main>
+<footer id="contacts"><div class="wrap">
+<div><div class="eyebrow">Связаться с питомником</div><h2>Дача Удача</h2>г. Мелеуз, ул. Комарова, 23</div>
+<div><a class="call" href="tel:+79373378835">+7 937 337-88-35</a><a class="pill" href="https://vk.ru/club145581647" target="_blank" rel="noopener">Мы ВКонтакте <svg class="diag"><use href="#arr"/></svg></a></div>
+</div></footer>
+<dialog id="panel" aria-labelledby="dialogtitle"><div class="dtop"><button data-do="return" class="round" id="return" aria-label="Назад"><svg class="back"><use href="#arr"/></svg></button><h3 id="dialogtitle"></h3><button class="round" data-do="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
